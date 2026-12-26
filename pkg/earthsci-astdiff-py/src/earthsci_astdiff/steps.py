@@ -552,7 +552,7 @@ def _under(held, x, names: set):
     uses = Counter(free_variables(x))
     for fv in guards:
         uses.update(fv)
-    for (c, taken), fv in zip(held, guards):
+    for (c, taken), fv in zip(held, guards, strict=True):
         if all(n in names and uses[n] == 1 for n in fv):
             continue
         x = op("ifelse", c, x, 0) if taken else op("ifelse", c, 0, x)
